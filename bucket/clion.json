@@ -1,5 +1,5 @@
 {
-    "version": "2026.2.5-262.12573.12",
+    "version": "2026.2.5.1-262.12573.54",
     "description": "Cross-Platform IDE for C and C++ by JetBrains.",
     "homepage": "https://www.jetbrains.com/cpp/",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://download.jetbrains.com/cpp/CLion-2026.2.5.win.zip",
-            "hash": "c99af9a5f543f035422fc53828794e274fee732257fcd3e2e6cab59841ff96da",
+            "url": "https://download.jetbrains.com/cpp/CLion-2026.2.5.1.win.zip",
+            "hash": "c04bc8c117ad02a0c9e11d735a936450a09676bae69918711fdb8e8674fae4d7",
             "bin": [
                 [
                     "IDE\\bin\\clion64.exe",
