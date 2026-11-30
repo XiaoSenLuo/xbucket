@@ -1,16 +1,12 @@
 {
-    "version": "3.3.6-16",
+    "version": "3.5.7-7",
     "description": "Posix emulation engine for Windows",
     "homepage": "https://packages.msys2.org/packages/msys2-runtime-3.5",
     "license": "GPL",
     "architecture": {
         "64bit": {
-            "url": "https://mirror.msys2.org/msys/x86_64/msys2-runtime-3.3-3.3.6-16-x86_64.pkg.tar.zst",
-            "hash": "97b9bf47fb6682f849d4f63c9fc33a59b70d904a5e7a1aea7249c8829663b0b1"
-        },
-        "32bit": {
-            "url": "https://repo.msys2.org/msys/i686/msys2-runtime-3.3.6-16-i686.pkg.tar.zst",
-            "hash": "791ddec4587146ab2e5ae7f0b081551a9d9f76364ca565b84115ce8d68b7a108"
+            "url": "https://mirror.msys2.org/msys/x86_64/msys2-runtime-3.5-3.5.7-7-x86_64.pkg.tar.zst",
+            "hash": "75982fd824be99de35f555e6027a9692a120441051aea3b26ecd8add5eb7d0f6"
         }
     },
     "bin": [
@@ -32,6 +28,7 @@
         "usr\\bin\\mkgroup.exe",
         "usr\\bin\\mkpasswd.exe",
         "usr\\bin\\mount.exe",
+        "usr\\bin\\newgrp.exe",
         "usr\\bin\\passwd.exe",
         "usr\\bin\\pldd.exe",
         "usr\\bin\\profiler.exe",
@@ -45,20 +42,17 @@
         "usr\\bin\\umount.exe"
     ],
     "checkver": {
-        "url": "https://packages.msys2.org/packages/msys2-runtime-3.3?variant=x86_64",
-        "regex": "msys2-runtime-3\\.3-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+        "url": "https://packages.msys2.org/packages/msys2-runtime-3.5?variant=x86_64",
+        "regex": "msys2-runtime-3\\.5-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://mirror.msys2.org/msys/x86_64/msys2-runtime-$majorVersion.$minorVersion-$version-x86_64.pkg.tar.zst",
                 "hash": {
-                    "url": "https://packages.msys2.org/packages/msys2-runtime-3.3?variant=x86_64",
+                    "url": "https://packages.msys2.org/packages/msys2-runtime-3.5?variant=x86_64",
                     "find": "SHA256:[\\s\\S]*?$sha256"
                 }
-            },
-            "32bit": {
-                "url": "https://repo.msys2.org/msys/i686/msys2-runtime-$version-i686.pkg.tar.zst"
             }
         }
     }
