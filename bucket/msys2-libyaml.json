@@ -1,0 +1,34 @@
+{
+    "version": "0.2.5-2",
+    "description": "YAML 1.1 library",
+    "homepage": "https://packages.msys2.org/packages/libyaml?variant=x86_64",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://repo.msys2.org/msys/x86_64/libyaml-0.2.5-2-x86_64.pkg.tar.zst",
+            "hash": "11509c6e3133b3fc63f99cc04e89a1cc5685aa746e96bd5f481e3424fbd4f6c1"
+        },
+        "32bit": {
+            "url": "https://repo.msys2.org/msys/i686/libyaml-0.2.5-2-i686.pkg.tar.zst",
+            "hash": "3450f1e7076550bea27a585425986745063cf3b9b200198b9fcb33324d8e3348"
+        }
+    },
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/libyaml?variant=x86_64",
+        "regex": "libyaml-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://repo.msys2.org/msys/x86_64/libyaml-$version-x86_64.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/libyaml?variant=x86_64",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            },
+            "32bit": {
+                "url": "https://repo.msys2.org/msys/i686/libyaml-$version-i686.pkg.tar.zst"
+            }
+        }
+    }
+}
