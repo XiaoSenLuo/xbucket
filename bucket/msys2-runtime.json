@@ -1,0 +1,61 @@
+{
+    "version": "3.3.6-16",
+    "description": "Posix emulation engine for Windows",
+    "homepage": "https://packages.msys2.org/packages/msys2-runtime-3.5",
+    "license": "GPL",
+    "architecture": {
+        "64bit": {
+            "url": "https://mirror.msys2.org/msys/x86_64/msys2-runtime-3.3-3.3.6-16-x86_64.pkg.tar.zst",
+            "hash": "97b9bf47fb6682f849d4f63c9fc33a59b70d904a5e7a1aea7249c8829663b0b1"
+        },
+        "32bit": {
+            "url": "https://repo.msys2.org/msys/i686/msys2-runtime-3.3.6-16-i686.pkg.tar.zst",
+            "hash": "791ddec4587146ab2e5ae7f0b081551a9d9f76364ca565b84115ce8d68b7a108"
+        }
+    },
+    "bin": [
+        "usr\\bin\\chattr.exe",
+        "usr\\bin\\cygcheck.exe",
+        "usr\\bin\\cygpath.exe",
+        "usr\\bin\\cygwin-console-helper.exe",
+        "usr\\bin\\dumper.exe",
+        "usr\\bin\\gencat.exe",
+        "usr\\bin\\getconf.exe",
+        "usr\\bin\\getfacl.exe",
+        "usr\\bin\\gmondump.exe",
+        "usr\\bin\\kill.exe",
+        "usr\\bin\\ldd.exe",
+        "usr\\bin\\ldh.exe",
+        "usr\\bin\\locale.exe",
+        "usr\\bin\\lsattr.exe",
+        "usr\\bin\\minidumper.exe",
+        "usr\\bin\\mkgroup.exe",
+        "usr\\bin\\mkpasswd.exe",
+        "usr\\bin\\mount.exe",
+        "usr\\bin\\passwd.exe",
+        "usr\\bin\\pldd.exe",
+        "usr\\bin\\profiler.exe",
+        "usr\\bin\\ps.exe",
+        "usr\\bin\\regtool.exe",
+        "usr\\bin\\setfacl.exe",
+        "usr\\bin\\setmetamode.exe",
+        "usr\\bin\\ssp.exe",
+        "usr\\bin\\strace.exe",
+        "usr\\bin\\tzset.exe",
+        "usr\\bin\\umount.exe"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/msys2-runtime-3.3?variant=x86_64",
+        "regex": "msys2-runtime-3\\.3-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/msys/x86_64/msys2-runtime-$majorVersion.$minorVersion-$version-x86_64.pkg.tar.zst"
+            },
+            "32bit": {
+                "url": "https://repo.msys2.org/msys/i686/msys2-runtime-$version-i686.pkg.tar.zst"
+            }
+        }
+    }
+}
