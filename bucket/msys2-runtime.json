@@ -51,7 +51,11 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://mirror.msys2.org/msys/x86_64/msys2-runtime-$majorVersion.$minorVersion-$version-x86_64.pkg.tar.zst"
+                "url": "https://mirror.msys2.org/msys/x86_64/msys2-runtime-$majorVersion.$minorVersion-$version-x86_64.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/msys2-runtime-3.3?variant=x86_64",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
             },
             "32bit": {
                 "url": "https://repo.msys2.org/msys/i686/msys2-runtime-$version-i686.pkg.tar.zst"
