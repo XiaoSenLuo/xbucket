@@ -1,0 +1,52 @@
+{
+    "version": "1.7.2-1",
+    "description": "Device Tree Compiler",
+    "homepage": "https://packages.msys2.org/packages/dtc?variant=x86_64",
+    "license": "GPL-2.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://mirror.msys2.org/msys/x86_64/dtc-1.7.2-1-x86_64.pkg.tar.zst",
+            "hash": "8d75950a950deb4a1e561461d2f8e3a2ca38701cc36fa34f3a05c5ecf9eb63d5"
+        },
+        "32bit": {
+            "url": "https://repo.msys2.org/msys/i686/dtc-1.7.2-1-i686.pkg.tar.zst",
+            "hash": "043f0c4b613f2b38325700c7da52bce0c09b856f8cbdd627382cce4d2c9d0100"
+        }
+    },
+    "depends": [
+        "xbucket/msys2-runtime",
+        "xbucket/msys2-libyaml"
+    ],
+    "installer": {
+        "script": [
+            "$msys2RuntimeDll = \"$(appsdir $global)\\msys2-runtime\\current\\usr\\bin\\msys-2.0.dll\"",
+            "Write-Host \"\"",
+            "Write-Host -fore blue \"Copying $msys2RuntimeDll to $dir\\usr\\bin\"",
+            "Copy-Item \"$msys2RuntimeDll\" \"$dir\\usr\\bin\"",
+            "$msys2LibyamlDll = \"$(appsdir $global)\\msys2-libyaml\\current\\usr\\bin\\msys-yaml-0-2.dll\"",
+            "Write-Host -fore blue \"Copying $msys2LibyamlDll to $dir\\usr\\bin\"",
+            "Copy-Item \"$msys2LibyamlDll\" \"$dir\\usr\\bin\""
+        ]
+    },
+    "bin": [
+        "usr\\bin\\dtc.exe"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/dtc?variant=x86_64",
+        "regex": "dtc-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/msys/x86_64/dtc-$version-x86_64.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/dtc?variant=x86_64",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            },
+            "32bit": {
+                "url": "https://repo.msys2.org/msys/i686/dtc-$version-i686.pkg.tar.zst"
+            }
+        }
+    }
+}
