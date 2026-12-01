@@ -1,0 +1,44 @@
+{
+    "version": "6.1.0-1",
+    "description": "GHDL: the open-source analyzer, compiler, simulator and (experimental) synthesizer for VHDL (LLVM backend) (mingw-w64)",
+    "homepage": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-ghdl-llvm",
+    "license": "GPL-2.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ghdl-llvm-6.1.0-1-any.pkg.tar.zst",
+            "hash": "acafae00088885e1538e1826a8829b07012ee387e182b2443fe12753cc05145c"
+        }
+    },
+    "depends": "main/msys2",
+    "installer": {
+        "script": [
+            "$script = Join-Path $bucketsdir 'xbucket\\scripts\\ucrt64-pacman.ps1'",
+            "$msysRoot = Join-Path (appdir msys2) 'current'",
+            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'ghdl' -PackageVersion $version -CleanRoot"
+        ]
+    },
+    "bin": [
+        "ucrt64\\bin\\ghdl.exe"
+    ],
+    "pre_uninstall": [
+        "$originalDir = ensure (versiondir $app $version $global)",
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\ucrt64-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'ghdl'"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-ghdl-llvm",
+        "regex": "mingw-w64-ucrt-x86_64-ghdl-llvm-([\\d.]+-\\d+)-any\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ghdl-$version-any.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-ghdl-llvm",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            }
+        }
+    }
+}
