@@ -1,5 +1,5 @@
 {
-    "version": "1.6.5",
+    "version": "1.6.6",
     "description": "BaGetter is a lightweight NuGet and symbol server.",
     "homepage": "https://github.com/bagetter/BaGetter",
     "license": "MIT",
@@ -17,8 +17,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/bagetter/BaGetter/releases/download/v1.6.5/BaGetter-1.6.5.zip",
-            "hash": "bae79da37a25524034f2d446089123e80e4470cae12018b5c911f4a8fc14b153"
+            "url": "https://github.com/bagetter/BaGetter/releases/download/v1.6.6/BaGetter-1.6.6.zip",
+            "hash": "3e9e5c9ebd2166454daae560c0c8bd3521cc261724f9307bd0dde68b3ea0e917"
         }
     },
     "pre_install": [
@@ -34,9 +34,7 @@
         "packages"
     ],
     "bin": "bagetter.cmd",
-    "post_install": [
-        "if (!(Get-Command dotnet -ErrorAction SilentlyContinue)) { warn \"'dotnet' not found! Install it with 'scoop install dotnet-sdk' before running 'bagetter'.\" }"
-    ],
+    "post_install": "if (!(Get-Command dotnet -ErrorAction SilentlyContinue)) { warn \"'dotnet' not found! Install it with 'scoop install dotnet-sdk' before running 'bagetter'.\" }",
     "checkver": {
         "github": "https://github.com/bagetter/BaGetter"
     },
