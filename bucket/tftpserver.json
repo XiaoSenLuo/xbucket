@@ -29,7 +29,8 @@
         ]
     ],
     "checkver": {
-        "url": "https://www.softperfect.com/products/toolkit/tftpserver/"
+        "url": "https://www.softperfect.com/products/changelog.php?product_id=21",
+        "regex": "<td style=\"white-space:nowrap;\">(\\d+\\.\\d+)"
     },
     "autoupdate": {
         "architecture": {
