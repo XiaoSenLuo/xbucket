@@ -1,22 +1,25 @@
 {
-    "version": "5.0.1",
+    "version": "6.1.0-1",
     "description": "GHDL, the open-source analyzer, compiler, simulator and (experimental) synthesizer for VHDL, a Hardware Description Language (HDL).",
     "homepage": "https://github.com/ghdl/ghdl",
     "license": "GPL-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ghdl/ghdl/releases/download/v5.0.1/ghdl-mcode-5.0.1-ucrt64.zip",
-            "hash": "1b5f203dd498a2c17715e832762b849c3230878c80258430436e76a48123e793",
+            "url": "https://github.com/ghdl/ghdl/releases/download/v6.1.0/mingw-w64-ucrt-x86_64-ghdl-llvm-jit-6.1.0-1-any.pkg.tar.zst",
+            "hash": "f524097b195501e8d8e45e5d4da38fccbc8c585b9182251aa0f9264764aceaae",
         }
     },
     "checkver": {
         "github": "https://github.com/ghdl/ghdl"
     },
-    "env_add_path": ".\\bin",
+    "bin": [
+        "ucrt64\\bin\\ghdl.exe",
+        "ucrt64\\bin\\ghwdump.exe"
+    ],
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/ghdl/ghdl/releases/download/v$version/ghdl-mcode-$version-ucrt64.zip"
+                "url": "https://github.com/ghdl/ghdl/releases/download/v6.1.0/mingw-w64-ucrt-x86_64-ghdl-llvm-jit-$version-any.pkg.tar.zst"
             }
         }
     }
