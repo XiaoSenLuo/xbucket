@@ -18,7 +18,7 @@
         "script": [
             "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
             "$msysRoot = Join-Path (appdir msys2) 'current'",
-            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'tar' -PackageVersion $version -CleanRoot"
+            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\msys') -Package 'tar' -PackageVersion $version -CleanRoot"
         ]
     },
     "post_install": [
@@ -34,7 +34,7 @@
         "$originalDir = ensure (versiondir $app $version $global)",
         "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
         "$msysRoot = Join-Path (appdir msys2) 'current'",
-        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'tar'"
+        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\msys') -Package 'tar'"
     ],
     "checkver": {
         "url": "https://packages.msys2.org/packages/tar?variant=x86_64",
