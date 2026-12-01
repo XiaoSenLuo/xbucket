@@ -1,0 +1,57 @@
+{
+    "version": "1.35-3",
+    "description": "Utility used to store, backup, and transport files",
+    "homepage": "https://packages.msys2.org/packages/tar?variant=x86_64",
+    "license": "GPLv3",
+    "architecture": {
+        "64bit": {
+            "url": "https://repo.msys2.org/msys/x86_64/tar-1.35-3-x86_64.pkg.tar.zst",
+            "hash": "71983bed200c4026cdec157837d989728d3de65e8cf644e03876df41a0f1b7c4"
+        },
+        "32bit": {
+            "url": "https://repo.msys2.org/msys/i686/tar-1.35-3-i686.pkg.tar.zst",
+            "hash": "addc1ea840da991d53dc917ab9991398fb9014f214d0cefbda6ae98a7bf20adf"
+        }
+    },
+    "depends": "main/msys2",
+    "installer": {
+        "script": [
+            "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
+            "$msysRoot = Join-Path (appdir msys2) 'current'",
+            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'tar' -PackageVersion $version -CleanRoot"
+        ]
+    },
+    "post_install": [
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\post-msys2-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "$shimFile = Join-Path $scoopdir shims tar.shim",
+        "& $script -Action Install -MsysRoot $msysRoot -Shim $shimFile"
+    ],
+    "bin": [
+        "usr\\bin\\tar.exe"
+    ],
+    "pre_uninstall": [
+        "$originalDir = ensure (versiondir $app $version $global)",
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'tar'"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/tar?variant=x86_64",
+        "regex": "tar-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/msys/x86_64/tar-$version-x86_64.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/tar?variant=x86_64",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            },
+            "32bit": {
+                "url": "https://repo.msys2.org/msys/i686/tar-$version-i686.pkg.tar.zst"
+            }
+        }
+    }
+}
