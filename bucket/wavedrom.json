@@ -1,16 +1,15 @@
 {
-    "version": "3.5.0",
+    "version": "3.7.0",
     "description": "WaveDromEditor is real-time editor of digital timing diagrams based on WaveDrom engine and WaveJSON format.",
     "homepage": "https://github.com/wavedrom/wavedrom.github.io",
     "license": "LGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/wavedrom/wavedrom.github.io/releases/download/v3.5.0/wavedrom-editor-v3.5.0-win-x64.zip",
-            "hash": "47569e0e80b6a975dbcaf84aad07abd72e422d4dbe9ebfcfae6316d32151005d"
+            "url": "https://github.com/wavedrom/wavedrom.github.io/releases/download/v3.7.0/wavedrom-editor-v3.7.0-win-x64.zip",
+            "hash": "74d4c8891ca49ebf90049f1d37852a64481cdf9a64aa58459d6da3ba75a4a491"
         }
     },
-    "extract_dir": "wavedrom-editor-v3.5.0-win-x64",
-    "bin": "wavedrom-editor.exe",
+    "extract_dir": "wavedrom-editor-v3.7.0-win-x64",
     "shortcuts": [
         [
             "wavedrom-editor.exe",
