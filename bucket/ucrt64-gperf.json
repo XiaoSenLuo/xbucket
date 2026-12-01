@@ -1,0 +1,44 @@
+{
+    "version": "3.3-1",
+    "description": "Perfect hash function generator (mingw-w64)",
+    "homepage": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-gperf",
+    "license": "GPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gperf-3.3-1-any.pkg.tar.zst",
+            "hash": "d502483b5b0229546d245022be86a10af922aabdbdd5b1eae64f2fbcf4101c91"
+        }
+    },
+    "depends": "main/msys2",
+    "installer": {
+        "script": [
+            "$script = Join-Path $bucketsdir 'xbucket\\scripts\\ucrt64-pacman.ps1'",
+            "$msysRoot = Join-Path (appdir msys2) 'current'",
+            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'gperf' -PackageVersion $version -CleanRoot"
+        ]
+    },
+    "bin": [
+        "ucrt64\\bin\\gperf.exe"
+    ],
+    "pre_uninstall": [
+        "$originalDir = ensure (versiondir $app $version $global)",
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\ucrt64-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'gperf'"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-gperf",
+        "regex": "mingw-w64-ucrt-x86_64-gperf-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gperf-$version-any.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-gperf",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            }
+        }
+    }
+}
