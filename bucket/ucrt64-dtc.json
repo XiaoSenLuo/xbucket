@@ -28,7 +28,7 @@
     ],
     "checkver": {
         "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-dtc",
-        "regex": "mingw-w64-ucrt-x86_64-dtc-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+        "regex": "mingw-w64-ucrt-x86_64-dtc-([\\d.]+-\\d+)-any\\.pkg\\.tar\\.zst"
     },
     "autoupdate": {
         "architecture": {
