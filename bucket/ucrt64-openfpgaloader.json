@@ -1,0 +1,44 @@
+{
+    "version": "1.2.0-1",
+    "description": "openFPGALoader: universal utility for programming FPGA (mingw-w64)",
+    "homepage": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-openFPGALoader",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openFPGALoader-1.2.0-1-any.pkg.tar.zst",
+            "hash": "25db574b01eb6efba40175538f3970200cf6f803df57f503d7cf44e3a3d55e5b"
+        }
+    },
+    "depends": "main/msys2",
+    "installer": {
+        "script": [
+            "$script = Join-Path $bucketsdir 'xbucket\\scripts\\ucrt64-pacman.ps1'",
+            "$msysRoot = Join-Path (appdir msys2) 'current'",
+            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'openFPGALoader' -PackageVersion $version -CleanRoot"
+        ]
+    },
+    "bin": [
+        "ucrt64\\bin\\openFPGALoader.exe"
+    ],
+    "pre_uninstall": [
+        "$originalDir = ensure (versiondir $app $version $global)",
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\ucrt64-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'openFPGALoader'"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-openFPGALoader",
+        "regex": "mingw-w64-ucrt-x86_64-openFPGALoader-([\\d.]+-\\d+)-any\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openFPGALoader-$version-any.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-openFPGALoader",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            }
+        }
+    }
+}
