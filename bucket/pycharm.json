@@ -1,5 +1,5 @@
 {
-    "version": "2026.2.5-262.12573.39",
+    "version": "2026.3.0.2-263.7307.351",
     "description": "Cross-Platform IDE for Python by JetBrains.",
     "homepage": "https://www.jetbrains.com/pycharm/",
     "license": {
@@ -13,8 +13,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://download.jetbrains.com/python/pycharm-2026.2.5.win.zip",
-            "hash": "789a2176ad658fc15fe4f81bf3a66f79f2113f8ac3c94810c20ab316bcce2fef",
+            "url": "https://download.jetbrains.com/python/pycharm-2026.3.0.2.win.zip",
+            "hash": "e48ca06633450f4580d91ee8cf0f75ec4c6f06030c7938e05058ad48239526aa",
             "bin": [
                 [
                     "IDE\\bin\\pycharm64.exe",
