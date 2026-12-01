@@ -1,13 +1,13 @@
 {
-    "version": "2026.2.5-262.12573.27",
+    "version": "2026.3.0.1-263.7307.348",
     "description": "Cross-Platform IDE for JavaScript by JetBrains.",
     "homepage": "https://www.jetbrains.com/webstorm/",
     "license": {
         "identifier": "Proprietary",
         "url": "https://www.jetbrains.com/store/license.html"
     },
-    "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.win.zip",
-    "hash": "83fa78efedff7a0426ef7946d8bc6c3bf6af8a166804b0b99de59c777ee2c1ad",
+    "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.win.zip",
+    "hash": "0eaa3272270c753a698c0682120e281bdec894671f8d06f63a8c1c0f9a093088",
     "extract_to": "IDE",
     "pre_install": [
         "Get-ChildItem \"$persist_dir\\IDE\\bin\\webstorm*.exe.vmoptions\" -ErrorAction SilentlyContinue | Copy-Item -Destination \"$dir\\IDE\\bin\"",
