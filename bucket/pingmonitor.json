@@ -24,7 +24,8 @@
         ]
     ],
     "checkver": {
-        "url": "https://www.softperfect.com/products/toolkit/pingmonitor/"
+        "url": "https://www.softperfect.com/products/changelog.php?product_id=22",
+        "regex": "<td style=\"white-space:nowrap;\">(\\d+\\.\\d+)"
     },
     "autoupdate": {
         "architecture": {
