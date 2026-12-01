@@ -1,0 +1,57 @@
+{
+    "version": "2.15-1",
+    "description": "cpio - copy files to/from archives",
+    "homepage": "https://packages.msys2.org/packages/cpio?variant=x86_64",
+    "license": "GPLv3",
+    "architecture": {
+        "64bit": {
+            "url": "https://repo.msys2.org/msys/x86_64/cpio-2.15-1-x86_64.pkg.tar.zst",
+            "hash": "1937e62eb39c453781fc77667734f501df33e7431b7cf4bca7bda066878a8684"
+        },
+        "32bit": {
+            "url": "https://repo.msys2.org/msys/i686/cpio-2.15-1-i686.pkg.tar.zst",
+            "hash": "38f5824698650d614398f6bd0e442ae17091e360bf6c775d2ec43ad4677bc9c7"
+        }
+    },
+    "depends": "main/msys2",
+    "installer": {
+        "script": [
+            "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
+            "$msysRoot = Join-Path (appdir msys2) 'current'",
+            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'cpio' -PackageVersion $version -CleanRoot"
+        ]
+    },
+    "post_install": [
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\post-msys2-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "$shimFile = Join-Path $scoopdir shims cpio.shim",
+        "& $script -Action Install -MsysRoot $msysRoot -Shim $shimFile"
+    ],
+    "bin": [
+        "usr\\bin\\cpio.exe"
+    ],
+    "pre_uninstall": [
+        "$originalDir = ensure (versiondir $app $version $global)",
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'cpio'"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/cpio?variant=x86_64",
+        "regex": "cpio-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/msys/x86_64/cpio-$version-x86_64.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/cpio?variant=x86_64",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            },
+            "32bit": {
+                "url": "https://repo.msys2.org/msys/i686/cpio-$version-i686.pkg.tar.zst"
+            }
+        }
+    }
+}
