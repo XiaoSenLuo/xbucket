@@ -1,0 +1,44 @@
+{
+    "version": "1.8.1-2",
+    "description": "Device Tree Compiler",
+    "homepage": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-dtc",
+    "license": "GPL-2.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-dtc-1.8.1-2-any.pkg.tar.zst",
+            "hash": "c9d5295c3c84c98639716efdbce62413b6a44d1e637e8712737d32629e2a0ff3"
+        }
+    },
+    "depends": "main/msys2",
+    "installer": {
+        "script": [
+            "$script = Join-Path $bucketsdir 'xbucket\\scripts\\ucrt64-pacman.ps1'",
+            "$msysRoot = Join-Path (appdir msys2) 'current'",
+            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'dtc' -PackageVersion $version -CleanRoot"
+        ]
+    },
+    "bin": [
+        "ucrt64\\bin\\dtc.exe"
+    ],
+    "pre_uninstall": [
+        "$originalDir = ensure (versiondir $app $version $global)",
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\ucrt64-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\ucrt64') -Package 'dtc'"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-dtc",
+        "regex": "mingw-w64-ucrt-x86_64-dtc-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-dtc-$version-any.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-dtc",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            }
+        }
+    }
+}
