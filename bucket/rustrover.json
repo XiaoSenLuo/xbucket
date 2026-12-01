@@ -1,5 +1,5 @@
 {
-    "version": "2026.2.6-262.12573.30",
+    "version": "2026.3.1.1-263.7307.349",
     "description": "Cross-Platform IDE for Rust by JetBrains.",
     "homepage": "https://www.jetbrains.com/rust/",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://download.jetbrains.com/rustrover/RustRover-2026.2.6.exe#/dl.7z",
-            "hash": "5af0466009f693ed92cbc84b9ba99a397e6a2442034407daa743effd5272628b"
+            "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1.exe#/dl.7z",
+            "hash": "67108374238a2d4fe36e438bccfb87146101e2755cec784b57a37f4676d639c6"
         },
         "arm64": {
-            "url": "https://download.jetbrains.com/rustrover/RustRover-2026.2.6-aarch64.exe#/dl.7z",
-            "hash": "463161d4c9e49b8bfd33264931cd40de95aad68e3287b366d03a82ba764130b7"
+            "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1-aarch64.exe#/dl.7z",
+            "hash": "03dfe64e9ae3531ecb255eb01a62fa6551bc981331b415a6f1b39456b18645b6"
         }
     },
     "extract_to": "IDE",
