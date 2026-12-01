@@ -1,0 +1,53 @@
+{
+    "version": "3.5.2-2",
+    "description": "A file transfer program to keep remote files in sync",
+    "homepage": "https://packages.msys2.org/packages/rsync?variant=x86_64",
+    "license": "GPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://mirror.msys2.org/msys/x86_64/rsync-3.5.2-2-x86_64.pkg.tar.zst",
+            "hash": "e27c183d8af0ed250dc7502ba3b4aebe5c32086c4252fe4f16a4cff328c8e803"
+        }
+    },
+    "depends": "main/msys2",
+    "installer": {
+        "script": [
+            "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
+            "$msysRoot = Join-Path (appdir msys2) 'current'",
+            "& $script -Action Install -MsysRoot $msysRoot -Root $original_dir -CacheDir (Join-Path $cachedir 'msys2\\msys') -Package 'rsync' -PackageVersion $version -CleanRoot"
+        ]
+    },
+    "post_install": [
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\post-msys2-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "$shimFile = Join-Path $scoopdir shims rsync.shim",
+        "& $script -Action Install -MsysRoot $msysRoot -Shim $shimFile"
+    ],
+    "bin": [
+        "usr\\bin\\rsync.exe"
+    ],
+    "pre_uninstall": [
+        "$originalDir = ensure (versiondir $app $version $global)",
+        "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
+        "$msysRoot = Join-Path (appdir msys2) 'current'",
+        "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\msys') -Package 'rsync'"
+    ],
+    "checkver": {
+        "url": "https://packages.msys2.org/packages/rsync?variant=x86_64",
+        "regex": "rsync-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://mirror.msys2.org/msys/x86_64/rsync-$version-x86_64.pkg.tar.zst",
+                "hash": {
+                    "url": "https://packages.msys2.org/packages/rsync?variant=x86_64",
+                    "find": "SHA256:[\\s\\S]*?$sha256"
+                }
+            },
+            "32bit": {
+                "url": "https://repo.msys2.org/msys/i686/rsync-$version-i686.pkg.tar.zst"
+            }
+        }
+    }
+}
