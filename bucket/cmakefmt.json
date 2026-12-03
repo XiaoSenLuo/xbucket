@@ -1,0 +1,25 @@
+{
+    "version": "2.4.0",
+    "description": "A fast, correct CMake formatter written in Rust",
+    "homepage": "https://cmakefmt.dev",
+    "license": "MIT OR Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/cmakefmt/cmakefmt/releases/download/v2.4.0/cmakefmt-2.4.0-x86_64-pc-windows-msvc.zip",
+            "hash": "9509f7253e3f5eaf235dd6f4d8f477026bd143d31b81e99b1ab9414e9a2b81d3"
+        }
+    },
+    "extract_dir": "cmakefmt-2.4.0-x86_64-pc-windows-msvc",
+    "bin": "cmakefmt.exe",
+    "checkver": {
+        "github": "https://github.com/cmakefmt/cmakefmt"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/cmakefmt/cmakefmt/releases/download/v$version/cmakefmt-$version-x86_64-pc-windows-msvc.zip"
+            }
+        },
+        "extract_dir": "cmakefmt-$version-x86_64-pc-windows-msvc"
+    }
+}
