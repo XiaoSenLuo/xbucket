@@ -1,16 +1,12 @@
 {
-    "version": "1.7.2-1",
+    "version": "1.8.1-2",
     "description": "Device Tree Compiler",
     "homepage": "https://packages.msys2.org/packages/dtc?variant=x86_64",
     "license": "GPL-2.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://mirror.msys2.org/msys/x86_64/dtc-1.7.2-1-x86_64.pkg.tar.zst",
-            "hash": "8d75950a950deb4a1e561461d2f8e3a2ca38701cc36fa34f3a05c5ecf9eb63d5"
-        },
-        "32bit": {
-            "url": "https://repo.msys2.org/msys/i686/dtc-1.7.2-1-i686.pkg.tar.zst",
-            "hash": "043f0c4b613f2b38325700c7da52bce0c09b856f8cbdd627382cce4d2c9d0100"
+            "url": "https://mirror.msys2.org/msys/x86_64/dtc-1.8.1-2-x86_64.pkg.tar.zst",
+            "hash": "a6bcc4a715ad19dd16075ed8ede121732571bc1210064f31dcc5f17e221360cb"
         }
     },
     "depends": [
@@ -28,9 +24,7 @@
             "Copy-Item \"$msys2LibyamlDll\" \"$dir\\usr\\bin\""
         ]
     },
-    "bin": [
-        "usr\\bin\\dtc.exe"
-    ],
+    "bin": "usr\\bin\\dtc.exe",
     "checkver": {
         "url": "https://packages.msys2.org/packages/dtc?variant=x86_64",
         "regex": "dtc-([\\d.]+-\\d+)-x86_64\\.pkg\\.tar\\.zst"
@@ -43,9 +37,6 @@
                     "url": "https://packages.msys2.org/packages/dtc?variant=x86_64",
                     "find": "SHA256:[\\s\\S]*?$sha256"
                 }
-            },
-            "32bit": {
-                "url": "https://repo.msys2.org/msys/i686/dtc-$version-i686.pkg.tar.zst"
             }
         }
     }
