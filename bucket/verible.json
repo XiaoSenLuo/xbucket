@@ -11,7 +11,8 @@
         }
     },
     "checkver": {
-        "github": "https://github.com/chipsalliance/verible"
+        "github": "https://github.com/chipsalliance/verible",
+        "regex": "/releases/tag/v([\\d]+\\.[\\d]+-\\d+-g[0-9a-f]+)"
     },
     "bin": [
         "verible-patch-tool.exe",
