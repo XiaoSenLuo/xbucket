@@ -1,21 +1,15 @@
 {
-    "version": "5.2.037-2",
+    "version": "5.3.20-3",
     "description": "The GNU Bourne Again shell",
     "homepage": "https://packages.msys2.org/packages/bash?variant=x86_64",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://repo.msys2.org/msys/x86_64/bash-5.2.037-2-x86_64.pkg.tar.zst.sig",
-            "hash": "5ad290cb4d730d37d6b1644defa09dffa040f34adf75d21d0e3dd8595b94c883"
-        },
-        "32bit": {
-            "url": "https://repo.msys2.org/msys/i686/bash-5.2.037-2-i686.pkg.tar.zst",
-            "hash": "88a37a3f1c7956e01c25cb2827415fb0f11b768c98c8011058ab76d0db4d2d6a"
+            "url": "https://mirror.msys2.org/msys/x86_64/bash-5.3.20-3-x86_64.pkg.tar.zst",
+            "hash": "e7045fbbf82deb2551acd8386e1163236107c35952f0659bdbe4f5222269cd83"
         }
     },
-    "depends": [
-        "xbucket/msys2-runtime"
-    ],
+    "depends": "xbucket/msys2-runtime",
     "installer": {
         "script": [
             "$msys2RuntimeDll = \"$(appsdir $global)\\msys2-runtime\\current\\usr\\bin\\msys-2.0.dll\"",
@@ -40,9 +34,6 @@
                     "url": "https://packages.msys2.org/packages/bash?variant=x86_64",
                     "find": "SHA256:[\\s\\S]*?$sha256"
                 }
-            },
-            "32bit": {
-                "url": "https://repo.msys2.org/msys/i686/bash-$version-i686.pkg.tar.zst"
             }
         }
     }
