@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/ghdl/ghdl/releases/download/v6.1.0/ghdl-mcode-6.1.0-ucrt64.zip",
-            "hash": "ee092493ca1bb9c2b1b87fe125f181670e45bceede0ed557851e587952258c43",
+            "hash": "ee092493ca1bb9c2b1b87fe125f181670e45bceede0ed557851e587952258c43"
         }
     },
     "checkver": {
