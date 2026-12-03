@@ -13,5 +13,17 @@
             "hash": "022e006757f5f89ac46569f4018519158e39ceb9d731e3ae1ac07db8ba493679"
         }
     },
-    "bin": "amap.exe"
+    "bin": "amap.exe",
+    "checkver": {
+        "url": "https://www.sikorskiy.net/info/prj/amap/",
+        "regex": "files/amap\\.(?<filever>\\d+)\\.win64\\.zip",
+        "replace": "0.${filever}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://www.sikorskiy.net/info/prj/amap/files/amap.$matchFilever.win64.zip"
+            }
+        }
+    }
 }
