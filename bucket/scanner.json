@@ -1,5 +1,5 @@
 {
-    "version": "-",
+    "version": "2.13",
     "description": "This tool uses a sunburst chart to display the usage of your hard disk or other media. The chart shows all major files and folders from all directory levels at once.",
     "homepage": "http://www.steffengerlach.de/freeware/index.html",
     "license": "freeware",
@@ -17,7 +17,8 @@
         ]
     ],
     "checkver": {
-        "url": "http://www.steffengerlach.de/freeware/index.html"
+        "url": "http://www.steffengerlach.de/freeware/index.html",
+        "regex": "Scanner</span><br>Version ([\\d.]+)"
     },
     "autoupdate": {
         "architecture": {
