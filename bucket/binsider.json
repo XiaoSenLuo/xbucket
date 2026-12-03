@@ -1,12 +1,12 @@
 {
-    "version": "0.2.1",
+    "version": "0.3.2",
     "description": "Binsider can perform static and dynamic analysis, inspect strings, examine linked libraries, and perform hexdumps, all within a user-friendly terminal user interface!",
     "homepage": "https://github.com/orhun/binsider",
     "license": "Apache-2.0, MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/orhun/binsider/releases/download/v0.2.1/binsider--x86_64-pc-windows-msvc.zip",
-            "hash": "b6afa5c3b648483b26b45f7e8aa9967be987f0e918c6be81fa5344f3e11efb5d"
+            "url": "https://github.com/orhun/binsider/releases/download/v0.3.2/binsider--x86_64-pc-windows-msvc.zip",
+            "hash": "acb806543b1a1c0b09a4da782f6ba8c8042591f694b2124cf602424720c33392"
         }
     },
     "extract_dir": "binsider-",
@@ -17,10 +17,8 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/orhun/binsider/releases/download/v$version/binsider--x86_64-pc-windows-msvc.zip
-"
+                "url": "https://github.com/orhun/binsider/releases/download/v$version/binsider--x86_64-pc-windows-msvc.zip"
             }
-        },
-        "extract_dir": "binsider-"
+        }
     }
 }
