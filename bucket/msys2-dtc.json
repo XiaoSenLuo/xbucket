@@ -1,12 +1,12 @@
 {
-    "version": "1.8.1-2",
+    "version": "1.8.1-3",
     "description": "Device Tree Compiler",
     "homepage": "https://packages.msys2.org/packages/dtc?variant=x86_64",
     "license": "GPL-2.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://mirror.msys2.org/msys/x86_64/dtc-1.8.1-2-x86_64.pkg.tar.zst",
-            "hash": "a6bcc4a715ad19dd16075ed8ede121732571bc1210064f31dcc5f17e221360cb"
+            "url": "https://mirror.msys2.org/msys/x86_64/dtc-1.8.1-3-x86_64.pkg.tar.zst",
+            "hash": "4409ccb5b72c149ee0815d6be2f0615317703bf4aa55ee23075f7255428342db"
         }
     },
     "depends": [
