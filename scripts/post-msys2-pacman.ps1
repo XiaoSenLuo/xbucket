@@ -6,6 +6,9 @@ param (
     [string] $Action,
 
     [Parameter(Mandatory)]
+    [string] $Root,
+
+    [Parameter(Mandatory)]
     [string] $MsysRoot,
 
     [Parameter(Mandatory)]
@@ -25,7 +28,7 @@ switch ($Action) {
             $msysEnv = @(
                 "env!:MSYSTEM = MSYS",
                 "env!:MSYS2_PATH_TYPE = ''",
-                "env!:PATH = $msysRoot\usr\local\bin;$msysRoot\usr\bin;$msysRoot\bin;%PATH%;%~dp0"
+                "env!:PATH = $Root\usr\bin;$msysRoot\usr\local\bin;$msysRoot\usr\bin;$msysRoot\bin;%PATH%;%~dp0"
             ) -join "`r`n"
             $msysEnv | Out-UTF8File "$Shim" -Append
             Write-Host "Added env to $Shim : `r`n$msysEnv"

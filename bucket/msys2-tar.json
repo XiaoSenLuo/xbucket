@@ -23,16 +23,17 @@
     },
     "post_install": [
         "$script = Join-Path $bucketsdir 'xbucket\\scripts\\post-msys2-pacman.ps1'",
+        "$originalDir = ensure (versiondir $app $version $global)",
         "$msysRoot = Join-Path (appdir msys2) 'current'",
         "$shimFile = Join-Path $scoopdir shims tar.shim",
-        "& $script -Action Install -MsysRoot $msysRoot -Shim $shimFile"
+        "& $script -Action Install -Root $originalDir -MsysRoot $msysRoot -Shim $shimFile"
     ],
     "bin": [
         "usr\\bin\\tar.exe"
     ],
     "pre_uninstall": [
-        "$originalDir = ensure (versiondir $app $version $global)",
         "$script = Join-Path $bucketsdir 'xbucket\\scripts\\msys2-pacman.ps1'",
+        "$originalDir = ensure (versiondir $app $version $global)",
         "$msysRoot = Join-Path (appdir msys2) 'current'",
         "& $script -Action Uninstall -MsysRoot $msysRoot -Root $originalDir -CacheDir (Join-Path $cachedir 'msys2\\msys') -Package 'tar'"
     ],
