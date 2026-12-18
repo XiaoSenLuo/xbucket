@@ -1,0 +1,29 @@
+{
+    "version": "23.1.0",
+    "description": "Collection of modular and reusable compiler and toolchain technologies. (arm64/aarch64 only)",
+    "homepage": "https://github.com/arm/arm-toolchain",
+    "license": "NCSA",
+    "architecture": {
+        "arm64": {
+            "url": "https://github.com/arm/arm-toolchain/releases/download/release-23.1.0-ATfE/ATfE-23.1.0-Windows-x86_64.zip",
+            "hash": "f1aec4fd8ae5c74186c00f620a8c1eea9d03d4d51db2eba5bcd4e707b4c19fe7"
+        }
+    },
+    "extract_dir": "ATfE-23.1.0-Windows-x86_64",
+    "env_add_path": "bin",
+    "env_set": {
+        "LIBCLANG_PATH": "$dir\\bin",
+        "LLVM_LIB_DIR": "$dir\\lib"
+    },
+    "checkver": {
+        "url": "https://github.com/arm/arm-toolchain/releases",
+        "regex": "Arm Toolchain for Embedded ([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "arm64": {
+                "url": "https://github.com/arm/arm-toolchain/releases/download/release-$version-ATfE/ATfE-$version-Windows-x86_64.zip"
+            }
+        }
+    }
+}
