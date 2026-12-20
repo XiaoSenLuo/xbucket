@@ -1,12 +1,12 @@
 {
-    "version": "23.1.5-2",
+    "version": "23.1.5-3",
     "description": "A RISC-V-only clang + lld built from an upstream LLVM release, with a C library (picolibc), a runtime (compiler-rt), a C++ library (libc++) and a debugger (GDB), packed as one archive per host for the CH32 Arduino core (ArduinoCore-CH32RV) to install through the Arduino Boards Manager.",
     "homepage": "https://github.com/ch32-riscv-ug/ch32rv-toolchain",
     "license": "NCSA",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ch32-riscv-ug/ch32rv-toolchain/releases/download/v23.1.5-2/ch32rv-toolchain-23.1.5-2-x86_64-pc-windows-msvc.zip",
-            "hash": "2faec310a812cc2e5a998cd729d1c10c63eaa6e556fc2d05c60d352db31073b6"
+            "url": "https://github.com/ch32-riscv-ug/ch32rv-toolchain/releases/download/v23.1.5-3/ch32rv-toolchain-23.1.5-3-x86_64-pc-windows-msvc.zip",
+            "hash": "580af220d8bd9ea40845b36518c037c01fe68d1497955b7e0cffa9534d48d20c"
         }
     },
     "extract_dir": "ch32rv-toolchain",
