@@ -1,5 +1,5 @@
 {
-    "version": "2026.3.2-263.8311.220",
+    "version": "2026.2.8-262.13339.19",
     "description": "Cross-Platform IDE for Rust by JetBrains.",
     "homepage": "https://www.jetbrains.com/rust/",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.2.exe#/dl.7z",
-            "hash": "e1dacd0b2dcde5327f4f525e5737abecf31c268457de2a584a1d79ba6cbf164f"
+            "url": "https://download.jetbrains.com/rustrover/RustRover-2026.2.8.exe#/dl.7z",
+            "hash": "3724cd65a406fad73d151547b64fe8fdedefb059fc5fb807a2b1045606419a6b"
         },
         "arm64": {
-            "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.2-aarch64.exe#/dl.7z",
-            "hash": "1de245b47fc98950635b3757bd512c50967cef84f216a8680698642505731d46"
+            "url": "https://download.jetbrains.com/rustrover/RustRover-2026.2.8-aarch64.exe#/dl.7z",
+            "hash": "58c68df3e76ecf53313c97a86d1c6bbe58a966b81305ca5f458275ac1ab4f20f"
         }
     },
     "extract_to": "IDE",
@@ -48,7 +48,7 @@
         "Get-ChildItem \"$dir\\IDE\\bin\\jetbrains_client64.exe.vmoptions\" -ErrorAction SilentlyContinue | Copy-Item -Destination \"$persist_dir\\IDE\\bin\""
     ],
     "checkver": {
-        "url": "https://data.services.jetbrains.com/products/releases?code=RR&latest=true&platform=zip&type=release",
+        "url": "https://data.services.jetbrains.com/products/releases?code=RR&platform=zip&type=release&majorVersion=2026.2",
         "regex": "version\":\"(?<ver>[\\d.]+)\".*\"build\":\"(?<build>[\\d.]+)\"",
         "replace": "${ver}-${build}"
     },
