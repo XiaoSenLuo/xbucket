@@ -1,5 +1,5 @@
 {
-    "version": "2026.3.1-263.8311.205",
+    "version": "2026.2.6-262.13339.23",
     "description": "Cross-Platform IDE for .NET by JetBrains.",
     "homepage": "https://www.jetbrains.com/rider/",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1.win.zip",
-            "hash": "bbd9d041c11b3f6d695647e58596e43cedcc8d1e752a2cc501acabc174610d93"
+            "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.2.6.win.zip",
+            "hash": "cb4bbac4b606c22ec861e94bed159e8a0a7901d8af72c6791dda6ef0c2418381"
         },
         "arm64": {
-            "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1-aarch64.win.zip",
-            "hash": "5ded480ad104f124ace84ef61fe471921ed38fd7737ffdceb36195658d3ec29d"
+            "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.2.6-aarch64.win.zip",
+            "hash": "db31473e2e50d09770c3b3c34638a0b0d1dbaab549106bcd2ec64c363c096b5b"
         }
     },
     "extract_to": "IDE",
@@ -45,7 +45,7 @@
         "Get-ChildItem \"$dir\\IDE\\bin\\jetbrains_client64.exe.vmoptions\" -ErrorAction SilentlyContinue | Copy-Item -Destination \"$persist_dir\\IDE\\bin\""
     ],
     "checkver": {
-        "url": "https://data.services.jetbrains.com/products/releases?code=RD&latest=true&platform=zip&type=release",
+        "url": "https://data.services.jetbrains.com/products/releases?code=RD&platform=zip&type=release&majorVersion=2026.2",
         "regex": "version\":\"(?<ver>[\\d.]+)\".*\"build\":\"(?<build>[\\d.]+)\"",
         "replace": "${ver}-${build}"
     },
