@@ -1,12 +1,12 @@
 {
-    "version": "0.1.11",
+    "version": "0.3.0",
     "description": "Desktop automation CLI for AI agents. Screenshot, click, type, scroll, and drag. Native Zig backend, no Node.js runtime required.",
     "homepage": "https://github.com/remorses/usecomputer",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/remorses/usecomputer/releases/download/v0.1.11/usecomputer-v0.1.11-win32-x64.zip",
-            "hash": "d98c2353de2556fc393f0893e29f25d9caa0e36d8d90d651422a7f7e82da658d"
+            "url": "https://github.com/remorses/usecomputer/releases/download/v0.3.0/usecomputer-v0.3.0-win32-x64.zip",
+            "hash": "ac5baab3f70f5893b7824c09466ca329029089c9475ebaf0620c4d78022f90b8"
         }
     },
     "bin": "usecomputer.exe",
