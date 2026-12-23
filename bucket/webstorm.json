@@ -1,13 +1,13 @@
 {
-    "version": "2026.3.1-263.8311.213",
+    "version": "2026.2.7-262.13339.20",
     "description": "Cross-Platform IDE for JavaScript by JetBrains.",
     "homepage": "https://www.jetbrains.com/webstorm/",
     "license": {
         "identifier": "Proprietary",
         "url": "https://www.jetbrains.com/store/license.html"
     },
-    "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.1.win.zip",
-    "hash": "8e957aab97918d2532c99ef7c89975ad8dbe6a0a3c1a3b6a2b99c0fd8f0ab7fe",
+    "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.2.7.win.zip",
+    "hash": "68e9345f981fa6acec25615bc8191d28852c28ddca0a0ffdf3225026860fdb7d",
     "extract_to": "IDE",
     "pre_install": [
         "Get-ChildItem \"$persist_dir\\IDE\\bin\\webstorm*.exe.vmoptions\" -ErrorAction SilentlyContinue | Copy-Item -Destination \"$dir\\IDE\\bin\"",
@@ -53,7 +53,7 @@
         "Get-ChildItem \"$dir\\IDE\\bin\\jetbrains_client64.exe.vmoptions\" -ErrorAction SilentlyContinue | Copy-Item -Destination \"$persist_dir\\IDE\\bin\""
     ],
     "checkver": {
-        "url": "https://data.services.jetbrains.com/products/releases?code=WS&latest=true&platform=zip&type=release",
+        "url": "https://data.services.jetbrains.com/products/releases?code=WS&platform=zip&type=release&majorVersion=2026.2",
         "regex": "version\":\"(?<ver>[\\d.]+)\".*\"build\":\"(?<build>[\\d.]+)\"",
         "replace": "${ver}-${build}"
     },
