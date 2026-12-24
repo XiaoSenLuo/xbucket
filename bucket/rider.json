@@ -45,7 +45,7 @@
         "Get-ChildItem \"$dir\\IDE\\bin\\jetbrains_client64.exe.vmoptions\" -ErrorAction SilentlyContinue | Copy-Item -Destination \"$persist_dir\\IDE\\bin\""
     ],
     "checkver": {
-        "url": "https://data.services.jetbrains.com/products/releases?code=RD&platform=zip&type=release&majorVersion=2026.2",
+        "url": "https://data.services.jetbrains.com/products/releases?code=RD&platform=zip&latest=true&type=release&majorVersion=2026.2",
         "regex": "version\":\"(?<ver>[\\d.]+)\".*\"build\":\"(?<build>[\\d.]+)\"",
         "replace": "${ver}-${build}"
     },
