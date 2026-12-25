@@ -1,0 +1,53 @@
+{
+    "version": "13.0",
+    "description": "A simple clone of the PowerToys File Locksmith to discover what processes lock a specific file or folder.",
+    "homepage": "https://github.com/PolarGoose/ShowWhatProcessLocksFile",
+    "license": "MIT",
+    "notes": [
+        "For the 'Show what locks this file/folder/drive' context menu entries, run:",
+        "reg import \"$dir\\install-context.reg\""
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/PolarGoose/ShowWhatProcessLocksFile/releases/download/v13.0/ShowWhatProcessLocksFile_x64.zip",
+            "hash": "981313b6e63f6e2b498c97af742aae375d7b78dc8b772f5b7d8b1caf7106b2bb",
+            "installer": {
+                "script": "Expand-MsiArchive -Path \"$dir\\ShowWhatProcessLocksFile.msi\" -DestinationPath $dir -ExtractDir 'LocalApp\\Programs\\ShowWhatProcessLocksFile' -Removal"
+            }
+        }
+    },
+    "post_install": [
+        "$exePath = \"$dir\\ShowWhatProcessLocksFile.exe\".Replace('\\', '\\\\')",
+        "'install-context', 'uninstall-context' | ForEach-Object {",
+        "    if (Test-Path \"$bucketsdir\\xbucket\\scripts\\showwhatprocesslocksfile\\$_.reg\") {",
+        "        $content = (Get-Content \"$bucketsdir\\xbucket\\scripts\\showwhatprocesslocksfile\\$_.reg\").Replace('$exePath', $exePath)",
+        "        if ($global) { $content = $content.Replace('HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE') }",
+        "        Set-Content \"$dir\\$_.reg\" $content -Encoding Ascii -Force",
+        "    }",
+        "}"
+    ],
+    "bin": "ShowWhatProcessLocksFile.exe",
+    "shortcuts": [
+        [
+            "ShowWhatProcessLocksFile.exe",
+            "Show What Process Locks File"
+        ]
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    reg import \"$dir\\uninstall-context.reg\" *> $null",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/PolarGoose/ShowWhatProcessLocksFile"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/PolarGoose/ShowWhatProcessLocksFile/releases/download/v$version/ShowWhatProcessLocksFile_x64.zip"
+            }
+        }
+    }
+}

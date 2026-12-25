@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+[-HKEY_CURRENT_USER\Software\Classes\*\shell\ShowWhatProcessLocksFile\command]
+[-HKEY_CURRENT_USER\Software\Classes\*\shell\ShowWhatProcessLocksFile]
+[-HKEY_CURRENT_USER\Software\Classes\Directory\shell\ShowWhatProcessLocksFile\command]
+[-HKEY_CURRENT_USER\Software\Classes\Directory\shell\ShowWhatProcessLocksFile]
+[-HKEY_CURRENT_USER\Software\Classes\Drive\shell\ShowWhatProcessLocksFile\command]
+[-HKEY_CURRENT_USER\Software\Classes\Drive\shell\ShowWhatProcessLocksFile]
